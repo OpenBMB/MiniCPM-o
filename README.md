@@ -23,19 +23,21 @@
 
 ## MiniCPM-o 5.5
 
-MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it moves from full-duplex conversation to full-duplex action—**listening, watching, and speaking while thinking and acting**, even locally on an **M4 iPad**.
+MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends real-time full-duplex interaction from conversation to autonomous tool use, continuously processing live video and audio streams while concurrently speaking, reasoning, and executing actions.
 
 ### Highlights
 
-- **🛠️ Native full-duplex omni-modal tool calling:** MiniCPM-o 5.5 turns full-duplex conversation into real-time human–agent collaboration. Extending Omni-Flow into **OmniAgent-Flow**, it uses time-division multiplexing so live video, audio, speech, reasoning, and tool calls share one timeline—the model can start acting while you are still speaking, keep watching and conversing while tools run, and adapt anytime you interrupt or redirect it.
+- **🛠️ Native full-duplex omni-modal tool calling:** Extending Omni-Flow into **OmniAgent-Flow**, MiniCPM-o 5.5 uses time-division multiplexing (TDM) to interleave continuous video and audio perception, speech generation, variable-length reasoning, and tool execution on a unified timeline. The model continues perceiving the scene and conversing while tools execute, dynamically adapting to user barge-in and intent shifts in real time.
 
-- **🏆 Open-source SOTA without trade-offs:** MiniCPM-o 5.5 achieves **SOTA among omni-modal models under 100B parameters**, scoring **76.6** on **Omni-StreamingEval**, **86.4** on **FDB v1.5**, and **60.0** on **FDB v3**—surpassing **Doubao-Seed-Realtime-1.0** (61.5), **GPT-Live-1** (80.1), and **Gemini 4 Live** (59.0), respectively. It delivers the strongest audio and omni-modal understanding under 100B while keeping **MiniCPM-V 4.7**'s vision-language understanding and reasoning intact.
+- **🏆 Open-source full-duplex omni-modal SOTA:** MiniCPM-o 5.5 achieves **SOTA among omni-modal models under 100B parameters**, scoring **76.6** on **Omni-StreamingEval**, **86.4** on **FDB v1.5**, and **60.0** on **FDB v3**, surpassing **Doubao-Seed-Realtime-1.0** (61.5), **GPT-Live-1** (80.1), and **Gemini 4 Live** (59.0), respectively. It delivers the strongest sub-100B audio and omni-modal understanding without trade-offs, preserving strong general vision-language and reasoning performance.
 
-- **🧩 Customizable full-duplex interaction:** **[DuFlex](./docs/DuFlex_en.md)** lets developers define what the agent watches, when it speaks or acts silently, which tools it uses, and whether results show up as voice or UI—without brittle scaffolding. **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** further pairs it with **Codex** and **Claude Code** for background tasks during live interaction.
+- **🧩 Customizable full-duplex interaction:** **[DuFlex](./docs/DuFlex_en.md)** is a native full-duplex interaction paradigm that makes the model's real-time perception, turn-taking, and action policies directly steerable through lightweight harness design. By configuring multimodal context streams, behavioral prompts, and tool schemas without external state-machine scaffolding, developers can specify what the model monitors, when it speaks proactively or acts silently, and whether outputs render as speech or structured UI.
 
-- **⚡ Real-time on M4 iPad:** Powered by **Lookahead Expert Scheduling 2.0 (LES 2.0)**, which extends lookahead expert scheduling from decoding to prefill, on-device optimizations cut memory footprint by **82%** (**42.4 → 7.58 GiB**) and reduce P95 frame-level decision latency from **2.28 s to 0.88 s**, bringing smooth local full-duplex interaction to **M4 iPad**.
+- **🖥️ Parallel foreground–background agent execution:** **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** decouples low-latency foreground duplex interaction from asynchronous, long-horizon background execution, integrating external coding and working agents such as **Codex** and **Claude Code**. Through **AgentBus** and shared memory, MiniCPM-o 5.5 dispatches, updates, and cancels background tasks without blocking live conversation.
 
-- **🔌 Broad hardware and inference ecosystem:** MiniCPM-o 5.5 ships with Day-0 support for **Huawei Ascend, Intel, MetaX, and Houmo AI**, broader platform coverage via **FlagOS (FlagRelease)**, and ready-to-run inference across **vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni**.
+- **⚡ Low-latency on-device MoE inference:** **Lookahead Expert Scheduling 2.0 (LES 2.0)** extends cross-layer lookahead expert scheduling from decoding to the prefill stage. Combined with on-device memory and quantization optimizations, it reduces memory footprint by **82%** (**42.4 → 7.58 GiB**) and P95 frame-level decision latency from **2.28 s to 0.88 s**, enabling real-time local full-duplex interaction on **M4 iPad**.
+
+- **🔌 Broad hardware and serving ecosystem:** Day-0 hardware adaptations cover **Huawei Ascend, Intel, MetaX, and Houmo AI**, with broader multi-chip support via **FlagOS (FlagRelease)** and ready-to-run inference across **vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni**.
 
 ### Quick start
 
@@ -184,7 +186,7 @@ MiniCPM-V 4.7 is the latest model in the MiniCPM-V series, available in **35B-A3
     </tr>
     <tr>
       <td nowrap="nowrap"><b>Technical features</b></td>
-      <td>OmniAgent-Flow for native full-duplex tool use · DuFlex customizable duplex interaction · LES 2.0 on-device acceleration</td>
+      <td>OmniAgent-Flow TDM full-duplex tool calling · DuFlex harness-steerable duplex policies · LES 2.0 on-device MoE acceleration</td>
       <td>Mixed 4×/16× visual token compression; smooth on-device inference without compromising performance</td>
     </tr>
     <tr>
