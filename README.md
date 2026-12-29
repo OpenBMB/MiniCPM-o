@@ -8,7 +8,7 @@
   <a href="./docs/minicpm_v4dot7_en.md"><strong>MiniCPM-V 4.7</strong></a>&ensp;<a href="https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B" title="MiniCPM-V 4.7 35B-A3B on Hugging Face"><sub><img src="https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/huggingface_logo-noborder.svg" width="19" height="18" alt="Hugging Face"></sub></a>&ensp;<a href="https://modelscope.cn/models/OpenBMB/MiniCPM-V-4.7-35B-A3B" title="MiniCPM-V 4.7 35B-A3B on ModelScope"><sub><img src="https://cdn.jsdelivr.net/gh/OpenBMB/MiniCPM-OCR@f8f866102ccfc8b8f8bd5e38549a92624e0cd0dd/assets/minicpm-ocr/modelscope_logo_padded.svg" width="25" height="18" alt="ModelScope"></sub></a>
 </p>
 <p align="center">
-  <a href="https://openbmb.cn/en/model/minicpm-o-5-5" title="MiniCPM-o 5.5 blog">Blog</a> &ensp;·&ensp;
+  <a href="https://openbmb.cn/model/minicpm-o-5-5" title="MiniCPM-o 5.5 blog">Blog</a> &ensp;·&ensp;
   <a href="https://platform.modelbest.ai/playground/duplex">Try It Live</a> &ensp;·&ensp;
   <a href="https://platform.modelbest.ai/console/docs/api/o5_5">API</a> &ensp;·&ensp;
   <a href="https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md" title="Deploy MiniCPM-o 5.5 with llama.cpp-omni on Apple Silicon">SKILL</a> &ensp;·&ensp;
