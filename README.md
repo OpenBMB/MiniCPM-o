@@ -78,7 +78,7 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
 ### Examples
 
 <p align="center">
-  <a href="https://youtu.be/3YDT9sj0SZw"><img src="./assets/minicpmo5dot5/video_cover.png" alt="MiniCPM-o 5.5 demo video cover" width="800"></a>
+  <a href="https://youtu.be/VZRT1rIzvOo"><img src="./assets/minicpmo5dot5/video_cover.png" alt="MiniCPM-o 5.5 demo video cover" width="800"></a>
 </p>
 
 ### Evaluation

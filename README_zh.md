@@ -82,7 +82,7 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**。模�
 ### 示例
 
 <p align="center">
-  <a href="https://youtu.be/3YDT9sj0SZw"><img src="./assets/minicpmo5dot5/video_cover.png" alt="MiniCPM-o 5.5 演示视频封面" width="800"></a>
+  <a href="https://youtu.be/VZRT1rIzvOo"><img src="./assets/minicpmo5dot5/video_cover.png" alt="MiniCPM-o 5.5 演示视频封面" width="800"></a>
 </p>
 
 ### 性能评估
