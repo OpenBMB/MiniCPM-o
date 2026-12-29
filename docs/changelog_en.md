@@ -6,7 +6,11 @@ Release announcements and project updates, newest first. Older entries describe 
 
 ## 2026
 
-* [2026.10.12] 🔥🔥🔥 We open-source MiniCPM-V 4.7, the first open-source MoE model to run smoothly on-device without compromising performance, setting a new multimodal performance–efficiency Pareto frontier. Try it now!
+* [2026.10.28] 📢📢📢 We open-source the [MiniCPM-OCR suite](https://github.com/OpenBMB/MiniCPM-OCR), pairing two models for fast, accurate parsing and result verification: MiniCPM-OCR 1.0 (based on MiniCPM-V 4.6, SOTA on Real5-OmniDocBench and OCRBench v2) and MiniCPM-OCR Jev for result correctness checks.
+
+* [2026.10.15] ⭐️⭐️⭐️ We release DSpark speculative decoding heads in BF16 and GGUF for both MiniCPM-V 4.7 variants: 1B ([DSpark-BF16](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-DSpark), [DSpark-GGUF](https://huggingface.co/openbmb/MiniCPM-V-4.7-1B-DSpark-gguf)) and 35B-A3B ([DSpark-BF16](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-DSpark), [DSpark-GGUF](https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-DSpark-gguf)).
+
+* [2026.10.12] 🔥🔥🔥 We open-source MiniCPM-V 4.7, the first open-source MoE model to run smoothly on-device without compromising performance, setting a new multimodal performance–efficiency Pareto frontier. [See what's new](./minicpm_v4dot7_en.md).
 
 * [2026.06.25] 🔥🔥🔥 MiniCPM-V 4.6 has been merged into Ollama’s official model library, bringing ultra-efficient image and video understanding to local Ollama users. Try [it](https://ollama.com/library/minicpm-v4.6) now!
 
