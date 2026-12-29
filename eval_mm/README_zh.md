@@ -1,5 +1,12 @@
 # Evaluation
 
+## MiniCPM-o 5.5
+
+### OmniLiveAct
+关于 **OmniLiveAct** 全双工全模态流式工具调用评测（**100** 个流式任务 · **135** 种候选工具），请参阅评测套件说明 [`OmniLiveAct/README_zh.md`](./OmniLiveAct/README_zh.md)、基准介绍 [`../docs/OmniLiveAct_zh.md`](../docs/OmniLiveAct_zh.md) 以及评测数据集 [`openbmb/OmniLiveAct`](https://huggingface.co/datasets/openbmb/OmniLiveAct)。
+
+<br />
+
 ## MiniCPM-o 2.6
 
 ### opencompass

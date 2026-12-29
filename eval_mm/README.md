@@ -1,5 +1,12 @@
 # Evaluation
 
+## MiniCPM-o 5.5
+
+### OmniLiveAct
+For full-duplex omni-modal streaming tool-use evaluation on **OmniLiveAct** (**100** tasks · **135** candidate tools), see the evaluation harness in [`OmniLiveAct/README.md`](./OmniLiveAct/README.md), the benchmark overview in [`../docs/OmniLiveAct.md`](../docs/OmniLiveAct.md), and the dataset at [`openbmb/OmniLiveAct`](https://huggingface.co/datasets/openbmb/OmniLiveAct).
+
+<br />
+
 ## MiniCPM-o 2.6
 
 ### opencompass

@@ -2,15 +2,17 @@
 
 ## Benchmark Overview
 
-Omni-modal full-duplex agents are moving beyond perception and interaction toward **accomplishing real-world tasks in real time across modalities**. However, there is a notable lack of benchmarks dedicated to evaluating this capability. Traditional video understanding benchmarks primarily focus on offline question answering after video playback, mainstream tool-use benchmarks rely on static text or single-image inputs, and existing full-duplex benchmarks focus on speech-driven interactions. While some benchmarks explore proactive visual interaction, most focus on event-driven verbal responses. End-to-end task execution triggered by real-time audiovisual events remains largely unexplored.
+omni-modal full-duplex agents are moving beyond perception and interaction toward **accomplishing real-world tasks in real time across modalities**. However, there is a notable lack of benchmarks dedicated to evaluating this capability. Traditional video understanding benchmarks primarily focus on offline question answering after video playback, mainstream tool-use benchmarks rely on static text or single-image inputs, and existing full-duplex benchmarks focus on speech-driven interactions. While some benchmarks explore proactive visual interaction, most focus on event-driven verbal responses. End-to-end task execution triggered by real-time audiovisual events remains largely unexplored.
 
 To address this gap, we introduce **OmniLiveAct**, an omni-modal full-duplex benchmark for evaluating real-time action capabilities in intelligent agents. OmniLiveAct challenges models to fulfill user requests in real time by continuously processing audio and video streams. Models must recognize auditory, visual, and joint audiovisual cues to determine when to act, which tools to invoke, and what arguments to supply, while dynamically adapting to changes in user intent.
+
+The official evaluation code is available at [`eval_mm/OmniLiveAct`](../eval_mm/OmniLiveAct), and the benchmark dataset is hosted at [`openbmb/OmniLiveAct`](https://huggingface.co/datasets/openbmb/OmniLiveAct).
 
 ## Data Sources
 
 OmniLiveAct draws its video content from multiple real-world datasets, including Omni-StreamingEval, OmniPro, OmniInteract, Live Slides, and EgoExo4D. We design event-driven tool-use tasks based on the original audiovisual content and annotate each task with user instructions, target events, expected trigger timestamps, target tools, and corresponding arguments.
 
-Following quality filtering and event verification, the final benchmark comprises **100 streaming audiovisual tasks covering 135 candidate tools**.
+Following quality filtering and event verification, the final benchmark comprises **100 streaming audiovisual tasks across 135 candidate tools**.
 
 Based on the modalities required to identify the triggering events, we categorize the tasks into three groups:
 
@@ -48,17 +50,21 @@ An individual action is considered successful only when all three of the followi
 
 ## Evaluation Results
 
-### 5.1 Evaluation Settings
+### Evaluation Settings
 
-All models receive real-time video and audio streams at **1 FPS and 16 kHz**, respectively, and perform streaming inference and tool calling in continuous audiovisual environments. Each model is evaluated independently three times, with results aggregated across the three runs. All metrics are reported as percentages (%), with higher values indicating better performance.
+All models receive real-time video and audio streams at **1 FPS and 16 kHz**, respectively, and perform streaming inference and tool calling in continuous audiovisual environments. Each model is evaluated independently across **three runs**, and we report the arithmetic mean across runs. All metrics are reported as percentages (%), with higher values indicating better performance.
 
-### 5.2 Results
+### Baseline Results
 
 | **Model** | **Task Pass@1 (Primary)** | **Action Pass@1** | **Trigger Timing Accuracy** | **Tool Name Accuracy** | **Argument Semantic Pass Rate** |
-| :--- | :---: | :---: | :---: | :---: | :---: |
+| :--- | ---: | ---: | ---: | ---: | ---: |
 | Qwen3.8-Omni-Flash-Realtime | 2.3 | 13.9 | 19.2 | 22.9 | 70.7 |
 | Doubao-Seed-Realtime-1.0 | 3.7 | 13.7 | 19.6 | 25.8 | 72.7 |
 | Gemini 4 Live | 6.3 | 13.2 | 22.0 | 26.8 | 60.9 |
-| **MiniCPM-o 5.5** | **37.0** | **42.8** | **53.6** | **54.6** | **80.2** |
+| **MiniCPM-o 5.5** | **35.0** | **40.2** | **54.6** | **59.8** | **75.0** |
 
 *Note: Qwen3.8-Omni-Flash-Realtime is evaluated with semantic voice activity detection (`semantic_vad`) enabled.*
+
+## License
+
+The evaluation harness in [`eval_mm/OmniLiveAct`](../eval_mm/OmniLiveAct) is released under the **Apache-2.0** license. The [`openbmb/OmniLiveAct`](https://huggingface.co/datasets/openbmb/OmniLiveAct) dataset is distributed under **CC BY-NC 4.0** for non-commercial academic research, and its underlying audiovisual clips remain governed by their respective upstream dataset licenses.

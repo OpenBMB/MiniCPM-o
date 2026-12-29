@@ -8,6 +8,7 @@
 
 | Model                | Introduction and Guidance       |
 |:----------------------|:-------------------:|
+| MiniCPM-o 4.5 | [Document](./minicpm_o4dot5_en.md) |
 | MiniCPM-V 4.6 | [Document](./minicpm_v4dot6_en.md) |
 | MiniCPM-V 4.0  | [Document](./minicpm_v4_en.md)   |
 | MiniCPM-V 4.5  | [Document](./minicpm_v4dot5_en.md)   | 
@@ -18,6 +19,33 @@
 | MiniCPM-V 1.0  | [Document](./minicpm_v1.md)   | 
 | OmniLMM-12B  | [Document](./omnilmm_en.md)   |  
 
+
+### MiniCPM-o 4.5
+
+MiniCPM-o 4.5 is a **9B end-to-end omni-modal model**. It can continuously receive video and audio while generating speech and text, enabling real-time interactions that see, hear, and speak simultaneously.
+
+#### Model highlights
+
+- **🔥 Vision capability approaching Gemini 2.5 Flash.** It scores 77.6 on average across 8 popular OpenCompass benchmarks. **With only 9B parameters, its visual understanding surpasses GPT-4o and Gemini 2.0 Pro**, and a single model supports both instruct and thinking modes.
+- **🎙 Strong speech capability.** It supports bilingual real-time speech conversation with configurable voices in English and Chinese, making conversations **more natural, expressive, and stable**. A simple reference audio clip is enough for **voice cloning and role play**, and its voice cloning performance surpasses strong TTS tools such as CosyVoice2.
+- **🎬 Full-duplex, proactive live interaction.** It processes real-time, continuous video and audio input streams simultaneously while generating concurrent text and speech output streams in an end-to-end fashion, without mutual blocking. This **allows MiniCPM-o 4.5 to see, hear, and speak simultaneously**, enabling smooth, real-time omni-modal conversations. Beyond responding to requests, the model can also interact proactively, for example by initiating reminders or comments based on its continuous understanding of the scene.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=6UzC-O1Q-1U"><img src="../assets/minicpmo4_5/video_play.png" alt="Watch the MiniCPM-o 4.5 full-duplex multimodal interaction demo on YouTube." width="420"></a>
+</p>
+
+#### Resources
+
+| Category | Resources |
+|:---|:---|
+| Model | [Model guide](./minicpm_o4dot5_en.md) · [Model weights](./minicpm_o4dot5_en.md#model-weights) · [Examples](./minicpm_o4dot5_en.md#examples) · [Evaluation](./minicpm_o4dot5_en.md#evaluation) · [Limitations](./minicpm_o4dot5_en.md#limitations) |
+| Inference | [Transformers](./minicpm_o4dot5_en.md#inference-using-hugging-face-transformers) · [vLLM](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/vllm/minicpm-o4_5_vllm.md) · [SGLang](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/sglang/minicpm-o4_5_sglang.md) · [Ollama](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/ollama/minicpm-o4_5_ollama.md) · [llama.cpp](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp/minicpm-o4_5_llamacpp.md) |
+| Deployment and training | [Local deployment](./minicpm_o4dot5_en.md#web-demo-deployment) · [Fine-tuning](./minicpm_o4dot5_en.md#use-minicpm-o-45-in-other-inference-and-training-frameworks) · [Cookbook](https://github.com/OpenSQZ/MiniCPM-V-CookBook) |
+| Online access | [Live demo](https://minicpmo45.modelbest.cn) · [API](./api.md#minicpm-o-45) |
+
+#### Release notes
+
+- **2026-05-17** · Released [API access](./api.md#minicpm-o-45) for MiniCPM-o 4.5.
 
 ## Awesome work using MiniCPM-V & o
 - [text-extract-api](https://github.com/CatchTheTornado/text-extract-api): Document extraction API using OCRs and Ollama supported models ![GitHub Repo stars](https://img.shields.io/github/stars/CatchTheTornado/text-extract-api)

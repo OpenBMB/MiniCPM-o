@@ -8,6 +8,7 @@
 
 | 模型                 |          介绍信息和使用教程          |
 | :------------------- | :----------------------------------: |
+| MiniCPM-o 4.5 | [文档](./minicpm_o4dot5_zh.md) |
 | MiniCPM-V 4.6 | [文档](./minicpm_v4dot6_zh.md) |
 | MiniCPM-V 4.0        | [文档](./minicpm_v4_zh.md)   |
 | MiniCPM-V 4.5        |   [文档](./minicpm_v4dot5_zh.md)   |
@@ -18,6 +19,33 @@
 | MiniCPM-V 1.0        |      [文档](./minicpm_v1.md)      |
 | OmniLMM-12B          |          [文档](./omnilmm.md)          |
 
+
+### MiniCPM-o 4.5
+
+MiniCPM-o 4.5 是一个 **9B 端到端全模态模型**。它可以在生成语音和文字的同时持续接收视频与音频输入，实现边看、边听、边说的实时交互。
+
+#### 模型亮点
+
+- **🔥 接近 Gemini 2.5 Flash 的视觉能力。** 在 OpenCompass 的 8 项主流基准上取得 77.6 的平均分。**仅 9B 参数，视觉理解超过 GPT-4o 和 Gemini 2.0 Pro**，并在同一模型中支持指令模式与思考模式。
+- **🎙 强大的语音能力。** 支持音色可配置的中英双语实时语音对话，对话**更加自然、富有表现力且稳定**。也可通过简单的参考音频进行**声音克隆和角色扮演**，声音克隆表现超越 CosyVoice2 等优秀 TTS 工具。
+- **🎬 全双工、可主动的实时交互。** 以端到端的方式同时处理实时连续的视频和音频输入流，并同步生成文本和语音输出流，且互不阻塞。这**使得 MiniCPM-o 4.5 能够同时“看、听、说”**，提供流畅的实时全模态对话体验。除了被动响应，模型还能进行主动交互，例如基于对场景的实时持续理解，主动发起提醒或评论。
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=6UzC-O1Q-1U"><img src="../assets/minicpmo4_5/video_play.png" alt="观看 MiniCPM-o 4.5 全双工多模态实时交互演示，点击前往 YouTube。" width="420"></a>
+</p>
+
+#### 使用资源
+
+| 分类 | 资源 |
+|:---|:---|
+| 模型 | [模型指南](./minicpm_o4dot5_zh.md) · [模型权重](./minicpm_o4dot5_zh.md#模型权重) · [典型示例](./minicpm_o4dot5_zh.md#典型示例) · [性能评估](./minicpm_o4dot5_zh.md#性能评估) · [模型局限性](./minicpm_o4dot5_zh.md#模型局限性) |
+| 推理 | [Transformers](./minicpm_o4dot5_zh.md#基于-transformers-推理) · [vLLM](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/vllm/minicpm-o4_5_vllm_zh.md) · [SGLang](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/sglang/minicpm-o4_5_sglang_zh.md) · [Ollama](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/ollama/minicpm-o4_5_ollama_zh.md) · [llama.cpp](https://github.com/OpenSQZ/MiniCPM-V-CookBook/blob/main/deployment/llama.cpp/minicpm-o4_5_llamacpp_zh.md) |
+| 部署与训练 | [本地部署](./minicpm_o4dot5_zh.md#本地-demo-部署) · [微调](./minicpm_o4dot5_zh.md#在其他训练推理框架中使用-minicpm-o-45) · [Cookbook](https://github.com/OpenSQZ/MiniCPM-V-CookBook) |
+| 在线体验与接入 | [在线体验](https://minicpmo45.modelbest.cn) · [API](./api.md#minicpm-o-45) |
+
+#### 发布记录
+
+- **2026-05-17** · 发布 MiniCPM-o 4.5 的 [API 服务](./api.md#minicpm-o-45)。
 
 ## 基于 MiniCPM-V & o 的更多项目
 

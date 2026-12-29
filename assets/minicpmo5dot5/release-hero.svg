@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="360" viewBox="0 0 1240 360" role="img" aria-labelledby="title desc">
-  <title id="title">MiniCPM-o 5.5 — Native full-duplex omnimodal agent model</title>
+  <title id="title">MiniCPM-o 5.5 — Native full-duplex Omni-Modal agent model</title>
   <desc id="desc">MiniCPM-o 5.5 is a 35B-A3B mixture-of-experts model. It can see, hear, speak, reason and use tools in real time.</desc>
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
@@ -23,7 +23,7 @@
       <rect x="46" y="41" width="11" height="11" rx="2" fill="#ff925f"/>
       <text x="68" y="55" fill="#365976" font-size="19" font-weight="700" letter-spacing="2">OPENBMB / MINICPM</text>
       <text x="43" y="157" fill="#102d4d" font-size="83" font-weight="700" letter-spacing="-3">MiniCPM-o <tspan fill="#267bc7">5.5</tspan></text>
-      <text x="47" y="210" fill="#244868" font-size="28" letter-spacing="-.35">Native full-duplex omnimodal agent model.</text>
+      <text x="47" y="210" fill="#244868" font-size="28" letter-spacing="-.35">Native full-duplex Omni-Modal agent model.</text>
       <g transform="translate(47 255)">
         <text x="0" y="34" fill="#244868" font-size="25" font-weight="700">35B-A3B MoE</text>
         <path d="M221 14V36" stroke="#9ebbd5" stroke-width="1.5"/>
