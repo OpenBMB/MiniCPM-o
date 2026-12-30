@@ -26,7 +26,7 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
 
 - **⚡ 低延迟端侧实时推理：** MiniCPM-o 5.5 可在 **M4 iPad** 上本地实时运行，通过 **Lookahead Expert Scheduling 2.0（LES 2.0）** 将前瞻专家调度覆盖至预填充与解码全阶段。结合端侧内存与量化优化，模型内存占用降低 **82%**（**42.4 → 7.58 GiB**），P95 决策延迟从 **2.28 秒降至 0.88 秒**。
 
-- **🔌 广泛的硬件与推理服务生态：** MiniCPM-o 5.5 已完成**华为昇腾、Intel、沐曦（MetaX）、后摩智能（Houmo AI）**的 Day-0 适配，并通过 **FlagOS（FlagRelease）** 拓展更多芯片平台。模型同时开箱支持 **vLLM、vLLM-Omni、SGLang-Omni、llama.cpp 和 llama.cpp-omni** 推理部署。
+- **🔌 广泛的硬件与推理服务生态：** MiniCPM-o 5.5 已完成**华为昇腾、Intel、AMD、沐曦（MetaX）、后摩智能（Houmo AI）、原粒半导体（Calculet）**的 Day-0 适配，并通过 **FlagOS（FlagRelease）** 拓展更多芯片平台。模型同时开箱支持 **vLLM、vLLM-Omni、SGLang-Omni、llama.cpp 和 llama.cpp-omni** 推理部署。
 
 <a name="evaluation"></a>
 

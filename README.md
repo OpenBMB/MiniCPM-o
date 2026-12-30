@@ -37,7 +37,7 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
 
 - **⚡ Low-latency on-device inference:** MiniCPM-o 5.5 runs in real time locally on **M4 iPad**, accelerated by **Lookahead Expert Scheduling 2.0 (LES 2.0)** across both prefill and decoding. Combined with on-device memory and quantization optimizations, it cuts memory use by **82%** (**42.4 → 7.58 GiB**) and P95 decision latency from **2.28 s to 0.88 s**.
 
-- **🔌 Broad hardware and serving ecosystem:** MiniCPM-o 5.5 supports **Huawei Ascend, Intel, MetaX, and Houmo AI** on Day 0, with wider chip coverage via **FlagOS (FlagRelease)**. It runs out of the box on **vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni**.
+- **🔌 Broad hardware and serving ecosystem:** MiniCPM-o 5.5 supports **Huawei Ascend, Intel, AMD, MetaX, Houmo AI, and Calculet** on Day 0, with wider chip coverage via **FlagOS (FlagRelease)**. It runs out of the box on **vLLM, vLLM-Omni, SGLang-Omni, llama.cpp, and llama.cpp-omni**.
 
 ### Quick start
 
