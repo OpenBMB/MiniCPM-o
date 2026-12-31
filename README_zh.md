@@ -33,7 +33,7 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
 
 - **🧩 可定制的全双工交互：** MiniCPM-o 5.5 原生支持 **[DuFlex](./docs/DuFlex.md)**，让开发者能够通过**轻量级的 Harness 调整**来灵活定制全双工交互。只需对多模态上下文、提示词与工具做简单配置，模型即可按需调整监测的画面内容、开口或静默执行的时机，以及**语音或结构化 UI** 的输出形式。
 
-- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 可作为前台实时全双工交互中枢，同时将长程任务委派至**后台异步执行**。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同 Codex、Claude Code 等外部智能体，在实时对话中随时派发、更新或取消任务。
+- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 作为前台实时全双工交互中枢，可将**电脑操作（CUA）**与复杂长程任务委派至**后台模型与智能体异步执行**。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同后台模型及 Codex、Claude Code 等智能体，在实时对话中随时派发、更新或取消任务。
 
 - **⚡ 低延迟端侧实时推理：** MiniCPM-o 5.5 可在 **M4 iPad** 上本地实时运行，通过 **Lookahead Expert Scheduling 2.0（LES 2.0）** 将前瞻专家调度覆盖至预填充与解码全阶段。结合端侧内存与量化优化，模型内存占用降低 **82%**（42.4 → 7.58 GiB），P95 决策延迟从 2.28 秒降至 **0.88 秒**。
 
@@ -76,8 +76,14 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
       <td><strong>端侧部署</strong></td>
       <td><a href="https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md" title="在 Apple 芯片 Mac 上使用 llama.cpp-omni 部署 MiniCPM-o 5.5">本地 Demo SKILL</a></td>
     </tr>
+    <tr>
+      <td><strong>桌面应用与电脑操作</strong></td>
+      <td><a href="https://github.com/OpenBMB/CPM-o-Desktop">CPM-o Desktop</a> · <a href="https://openbmb.cn/application/cpm-o-desktop">桌面客户端</a></td>
+    </tr>
   </tbody>
 </table>
+
+> **电脑操作（CUA）说明：** MiniCPM-o 5.5 暂不具备端到端 CUA 能力，可结合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 搭配后台模型或智能体使用，获得流畅的 CUA 体验。
 
 <a name="examples"></a>
 

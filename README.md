@@ -33,7 +33,7 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
 
 - **🧩 Customizable full-duplex interaction:** MiniCPM-o 5.5 natively supports **[DuFlex](./docs/DuFlex_en.md)**, enabling flexible customization of full-duplex interactions through **lightweight harness adjustments**. With simple configurations to multimodal context, prompts, and tools, the model adapts what it monitors, when it speaks or acts silently, and whether it outputs **speech or structured UI**.
 
-- **🖥️ Parallel foreground and background execution:** MiniCPM-o 5.5 acts as a real-time full-duplex front-end while delegating long-horizon tasks to **asynchronous background agents**. Through **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** and **AgentBus**, it coordinates agents like Codex and Claude Code over shared memory to dispatch, update, or cancel tasks during live conversation.
+- **🖥️ Parallel foreground and background execution:** MiniCPM-o 5.5 acts as a real-time full-duplex front-end while delegating **computer use (CUA)** and long-horizon tasks to **background models and agents**. Through **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** and **AgentBus**, it coordinates background models and external agents (e.g., Codex, Claude Code) over shared memory to dispatch, update, or cancel tasks during live conversation.
 
 - **⚡ Low-latency on-device inference:** MiniCPM-o 5.5 runs in real time locally on **M4 iPad**, accelerated by **Lookahead Expert Scheduling 2.0 (LES 2.0)** across both prefill and decoding. Combined with on-device memory and quantization optimizations, it cuts memory use by **82%** (42.4 → 7.58 GiB) and P95 decision latency from 2.28 s to **0.88 s**.
 
@@ -74,8 +74,14 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
       <td><strong>On-device Deployment</strong></td>
       <td><a href="https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md" title="MiniCPM-o 5.5 deployment skill for Apple Silicon Macs">Local demo SKILL</a></td>
     </tr>
+    <tr>
+      <td><strong>Desktop and Computer Use</strong></td>
+      <td><a href="https://github.com/OpenBMB/CPM-o-Desktop">CPM-o Desktop</a> · <a href="https://openbmb.cn/en/application/cpm-o-desktop">Desktop App</a></td>
+    </tr>
   </tbody>
 </table>
+
+> **Note on Computer Use (CUA):** MiniCPM-o 5.5 does not yet support end-to-end CUA on its own. For a smooth CUA experience, pair it with a background model or agent in **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)**.
 
 ### Examples
 
