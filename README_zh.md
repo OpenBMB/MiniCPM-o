@@ -19,11 +19,11 @@
 
 ## 最新动态
 - **2026-12-29** 🔥🔥🔥 我们正式开源 **MiniCPM-o 5.5**。技术博客、模型权重和部署指南现已发布！[查看已发布的资源](#quick-start)。
-- **2026-12-23** 📢📢📢 我们发布了 **MiniCPM-o 5.5 API**。MiniCPM-o 5.5 是全球首个原生全双工全模态智能体模型，能够边听边看边说，边思考边行动。欢迎在 **[官方体验平台](https://platform.modelbest.cn/playground/duplex)** 试用，或参照 **[API 指南](https://platform.modelbest.cn/console/docs/api/o5_5)** 将模型接入你的应用。
+- **2026-12-23** 📢📢📢 我们发布了 **MiniCPM-o 5.5 API**。MiniCPM-o 5.5 是一款原生全双工全模态智能体模型，能够边听边看边说，边思考边行动。欢迎在 **[官方体验平台](https://platform.modelbest.cn/playground/duplex)** 试用，或参照 **[API 指南](https://platform.modelbest.cn/console/docs/api/o5_5)** 将模型接入你的应用。
 
 ## MiniCPM-o 5.5
 
-MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采用 **35B-A3B MoE** 架构，将实时全双工交互从对话推进至自主行动。模型可在持续接收实时音视频流的同时，并行完成语音对话、思考推理与工具调用。
+MiniCPM-o 5.5 是一款**原生全双工全模态智能体模型**，采用 **35B-A3B MoE** 架构，将实时全双工交互从对话推进至自主行动。模型可在持续接收实时音视频流的同时，并行完成语音对话、思考推理与工具调用。
 
 ### 模型亮点
 

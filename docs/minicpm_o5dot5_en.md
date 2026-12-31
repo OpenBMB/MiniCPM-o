@@ -10,7 +10,7 @@
 
 [Highlights](#highlights) · [Evaluation](#evaluation) · [Model weights](#model-weights) · [Quick start](#quick-start)
 
-MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends full-duplex interaction from conversation to autonomous action. It continuously processes live video and audio while speaking, reasoning, and calling tools.
+MiniCPM-o 5.5 is a **native full-duplex omni-modal agent model**. Built on a **35B-A3B MoE** architecture, it extends full-duplex interaction from conversation to autonomous action. It continuously processes live video and audio while speaking, reasoning, and calling tools.
 
 ## Highlights
 
