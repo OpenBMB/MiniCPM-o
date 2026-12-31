@@ -291,15 +291,15 @@ def respond(_question, _chat_bot, _app_cfg, params_form):
 
     code, _answer, _, sts = chat("", _context, None, params)
 
-    images_cnt += files_cnts[0]
-    videos_cnt += files_cnts[1]
     _context.append({"role": "assistant", "content": [make_text(_answer)]}) 
     _chat_bot.append((_question, _answer))
     if code == 0:
-        _app_cfg['ctx']=_context
-        _app_cfg['sts']=sts
-    _app_cfg['images_cnt'] = images_cnt
-    _app_cfg['videos_cnt'] = videos_cnt
+        images_cnt += files_cnts[0]
+        videos_cnt += files_cnts[1]
+        _app_cfg['ctx'] = _context
+        _app_cfg['sts'] = sts
+        _app_cfg['images_cnt'] = images_cnt
+        _app_cfg['videos_cnt'] = videos_cnt
 
     upload_image_disabled = videos_cnt > 0
     upload_video_disabled = videos_cnt > 0 or images_cnt > 0
@@ -368,7 +368,7 @@ def fewshot_respond(_image, _user_message, _chat_bot, _app_cfg, params_form):
         ])
     else:
         _chat_bot.append([
-            {"text": _user_message, "files": [_image]},
+            {"text": _user_message, "files": []},
             {"text": _answer, "files": []}        
         ])
     if code == 0:
@@ -384,28 +384,30 @@ def regenerate_button_clicked(_question, _image, _user_message, _assistant_messa
     if _app_cfg["chat_type"] == "Chat":
         images_cnt = _app_cfg['images_cnt']
         videos_cnt = _app_cfg['videos_cnt']
-        _question = _chat_bot[-1][0]
+        _question, last_answer = _chat_bot[-1]
         _chat_bot = _chat_bot[:-1]
-        _app_cfg['ctx'] = _app_cfg['ctx'][:-2]
-        files_cnts = check_has_videos(_question)
-        images_cnt -= files_cnts[0]
-        videos_cnt -= files_cnts[1]
-        _app_cfg['images_cnt'] = images_cnt
-        _app_cfg['videos_cnt'] = videos_cnt
-        upload_image_disabled = videos_cnt > 0
-        upload_video_disabled = videos_cnt > 0 or images_cnt > 0
+        if last_answer != ERROR_MSG:
+            _app_cfg['ctx'] = _app_cfg['ctx'][:-2]
+            files_cnts = check_has_videos(_question)
+            images_cnt = max(0, images_cnt - files_cnts[0])
+            videos_cnt = max(0, videos_cnt - files_cnts[1])
+            _app_cfg['images_cnt'] = images_cnt
+            _app_cfg['videos_cnt'] = videos_cnt
         _question, _chat_bot, _app_cfg = respond(_question, _chat_bot, _app_cfg, params_form)
         return _question, _image, _user_message, _assistant_message, _chat_bot, _app_cfg
     else: 
-        last_message = _chat_bot[-1][0]
+        last_message, last_answer = _chat_bot[-1]
         last_image = None
         last_user_message = ''
         if last_message.text:
             last_user_message = last_message.text
-        if last_message.files:
-            last_image = last_message.files[0].file.path
+        if last_message.files and last_message.files[0] is not None:
+            last_file = last_message.files[0]
+            last_image = last_file.file.path if hasattr(last_file, 'file') else last_file
         _chat_bot = _chat_bot[:-1]
-        _app_cfg['ctx'] = _app_cfg['ctx'][:-2]
+        last_answer_text = last_answer.get("text") if isinstance(last_answer, dict) else getattr(last_answer, "text", last_answer)
+        if last_answer_text != ERROR_MSG:
+            _app_cfg['ctx'] = _app_cfg['ctx'][:-2]
         _image, _user_message, _assistant_message, _chat_bot, _app_cfg = fewshot_respond(last_image, last_user_message, _chat_bot, _app_cfg, params_form)
         return _question, _image, _user_message, _assistant_message, _chat_bot, _app_cfg
 
