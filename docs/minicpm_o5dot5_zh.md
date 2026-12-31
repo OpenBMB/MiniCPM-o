@@ -16,17 +16,17 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
 
 ## 模型亮点
 
-- **🛠️ 全双工全模态原生工具调用：** 基于 **OmniAgent-Flow** 架构，MiniCPM-o 5.5 采用时分复用（TDM）机制，在同一时间线上交错执行实时音视频感知、语音生成、思考推理与工具调用。工具运行期间，模型仍能持续观察画面并保持对话，实时响应用户的打断与意图变更。
+- **🛠️ 全双工全模态原生工具调用：** 基于 **OmniAgent-Flow** 架构，MiniCPM-o 5.5 采用时分复用（TDM）机制，在同一时间线上交错执行实时音视频感知、语音生成、思考推理与工具调用。工具运行期间，模型仍能**持续观察画面并保持对话**，实时响应用户的打断与意图变更。
 
-- **🏆 开源全双工全模态 SOTA：** MiniCPM-o 5.5 在 **100B 参数以下全模态模型中取得 SOTA**。它在 **Omni-StreamingEval**、**FDB v1.5** 和 **FDB v3** 上分别取得 **76.6**、**86.4** 和 **60.0** 分，超越 **Doubao-Seed-Realtime-1.0**（61.5）、**GPT-Live-1**（80.1）和 **Gemini 4 Live**（59.0）。模型同时具备 100B 以下最强的音频与全模态理解能力，并无损保持了通用图文理解与推理性能。
+- **🏆 开源全双工全模态 SOTA：** MiniCPM-o 5.5 在 **100B 参数以下全模态模型中取得 SOTA**。它在 **Omni-StreamingEval**、**FDB v1.5** 和 **FDB v3** 上分别取得 **76.6**、**86.4** 和 **60.0** 分，超越 Doubao-Seed-Realtime-1.0（61.5）、GPT-Live-1（80.1）和 Gemini 4 Live（59.0）。模型同时具备 100B 以下最强的音频与全模态理解能力，并无损保持了通用图文理解与推理性能。
 
-- **🧩 可定制的全双工交互：** MiniCPM-o 5.5 原生支持 **[DuFlex](./DuFlex.md)**，让开发者能够通过轻量级的 Harness 调整来灵活定制全双工交互。只需对上下文流、提示词与工具做简单配置，模型即可按需调整监测画面、开口或静默执行的时机，并以语音或结构化 UI 输出结果。
+- **🧩 可定制的全双工交互：** MiniCPM-o 5.5 原生支持 **[DuFlex](./DuFlex.md)**，让开发者能够通过**轻量级的 Harness 调整**来灵活定制全双工交互。只需对多模态上下文、提示词与工具做简单配置，模型即可按需调整监测的画面内容、开口或静默执行的时机，以及**语音或结构化 UI** 的输出形式。
 
-- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 可作为前台实时全双工交互中枢，将长程任务异步委派至后台执行。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同 **Codex**、**Claude Code** 等外部智能体，在实时对话中随时派发、更新或取消任务。
+- **🖥️ 前后台并行的长程任务执行：** MiniCPM-o 5.5 作为前台实时全双工交互中枢，可将**电脑操作（CUA）**与复杂长程任务委派至**后台模型与智能体异步执行**。配合 **[CPM-o Desktop](https://github.com/OpenBMB/CPM-o-Desktop)** 与 **AgentBus**，模型通过共享记忆协同后台模型及 Codex、Claude Code 等智能体，在实时对话中随时派发、更新或取消任务。
 
-- **⚡ 低延迟端侧实时推理：** MiniCPM-o 5.5 可在 **M4 iPad** 上本地实时运行，通过 **Lookahead Expert Scheduling 2.0（LES 2.0）** 将前瞻专家调度覆盖至预填充与解码全阶段。结合端侧内存与量化优化，模型内存占用降低 **82%**（**42.4 → 7.58 GiB**），P95 决策延迟从 **2.28 秒降至 0.88 秒**。
+- **⚡ 低延迟端侧实时推理：** MiniCPM-o 5.5 可在 **M4 iPad** 上本地实时运行，通过 **Lookahead Expert Scheduling 2.0（LES 2.0）** 将前瞻专家调度覆盖至预填充与解码全阶段。结合端侧内存与量化优化，模型内存占用降低 **82%**（42.4 → 7.58 GiB），P95 决策延迟从 2.28 秒降至 **0.88 秒**。
 
-- **🔌 广泛的硬件与推理服务生态：** MiniCPM-o 5.5 已完成<strong>华为昇腾、Intel、AMD、沐曦（MetaX）、后摩智能（Houmo AI）、原粒半导体（Calculet）</strong>的 Day-0 适配，并通过 **FlagOS（FlagRelease）** 拓展更多芯片平台。模型同时开箱支持 **vLLM、vLLM-Omni、SGLang-Omni、llama.cpp 和 llama.cpp-omni** 推理部署。
+- **🔌 广泛的硬件与推理服务生态：** MiniCPM-o 5.5 已完成<strong>华为昇腾、Intel、AMD、沐曦（MetaX）、后摩智能（Houmo AI）、原粒半导体（Calculet）</strong>的 Day-0 适配，并通过 FlagOS（FlagRelease）拓展更多芯片平台。模型同时开箱支持 **vLLM、vLLM-Omni、SGLang-Omni、llama.cpp 和 llama.cpp-omni** 推理部署。
 
 <a name="evaluation"></a>
 
@@ -110,6 +110,10 @@ MiniCPM-o 5.5 官方 BF16 与量化权重下载：
 #### 端侧部署
 
 借助这个 [**SKILL**](https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md)，你可以在搭载 Apple 芯片的 Mac 上本地运行 MiniCPM-o 5.5。它会引导 Agent 下载 GGUF 权重、编译推理引擎、启动服务，并验证部署是否成功。
+
+#### 桌面应用与电脑操作（CUA）
+
+MiniCPM-o 5.5 暂不具备端到端**电脑操作（CUA）**能力，可结合 [**CPM-o Desktop**](https://github.com/OpenBMB/CPM-o-Desktop)（[桌面客户端](https://openbmb.cn/application/cpm-o-desktop)）搭配后台模型或智能体使用，获得流畅的 CUA 体验。
 
 <a name="license"></a>
 
