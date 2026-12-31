@@ -12,7 +12,7 @@
   <a href="https://platform.modelbest.ai/playground/duplex">Try It Live</a> &ensp;·&ensp;
   <a href="https://platform.modelbest.ai/console/docs/api/o5_5">API</a> &ensp;·&ensp;
   <a href="https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SKILL.md" title="Deploy MiniCPM-o 5.5 with llama.cpp-omni on Apple Silicon">SKILL</a> &ensp;·&ensp;
-  <a href="https://openbmb.cn/en/application/cpm-o-desktop" title="CPM-o Desktop">Desktop APP</a> &ensp;|&ensp; <a href="./README_zh.md">中文</a>
+  <a href="https://openbmb.cn/en/application/cpm-o-desktop" title="CPM-o Desktop">Desktop APP</a> &ensp;|&ensp; <a href="./README_zh.md">中文</a> &ensp;|&ensp; <a href="./README_tr.md">Türkçe</a>
 </p>
 
 </div>
