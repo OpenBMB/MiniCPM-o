@@ -10,8 +10,8 @@ body:
       description: |
         请先搜索您遇到的错误是否在已有的issues或讨论中提到过。
         Please search to see if an issue / discussion already exists for the bug you encountered.
-        [Issues](https://github.com/OpenBMB/MiniCPM-V/issues)
-        [Discussions](https://github.com/OpenBMB/MiniCPM-V/discussions)
+        [Issues](https://github.com/OpenBMB/MiniCPM-o/issues)
+        [Discussions](https://github.com/OpenBMB/MiniCPM-o/discussions)
       options:
         - label: 我已经搜索过已有的issues和讨论 | I have searched the existing issues / discussions
           required: true
@@ -21,8 +21,7 @@ body:
       description: |
         请先搜索您遇到的错误是否已在FAQ中有相关解答。
         Please search to see if an answer already exists in FAQ for the bug you encountered.
-        [FAQ-en](https://github.com/OpenBMB/MiniCPM-V/blob/main/FAQ.md)
-        [FAQ-zh](https://github.com/OpenBMB/MiniCPM-V/blob/main/FAQ_zh.md)
+        [FAQ](https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/faqs.md)
       options:
         - label: 我已经搜索过FAQ | I have searched FAQ
           required: true
