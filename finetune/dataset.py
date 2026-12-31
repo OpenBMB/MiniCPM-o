@@ -50,39 +50,55 @@ class SupervisedDataset(Dataset):
         return len(self.raw_data)
 
     def __getitem__(self, i) -> Dict[str, torch.Tensor]:
-        try:
-            if isinstance(self.raw_data[i]["image"], str):
-                images_dict = { "<image>" : Image.open(self.raw_data[i]["image"]).convert("RGB") }
-            elif isinstance(self.raw_data[i]["image"], Dict):
-                ### for multi-images input, the template for every image is <image_xx>, such as <image_00>, <image_01>
-                images_dict = {img_name : Image.open(img_path).convert("RGB") for img_name, img_path in self.raw_data[i]["image"].items()}
-                
-            ret = preprocess(
-                images_dict,
-                self.raw_data[i]["conversations"],
-                self.tokenizer,
-                self.transform,
-                query_nums=self.query_nums,
-                slice_config=self.slice_config,
-                llm_type=self.llm_type,
-                patch_size=self.patch_size,
-                batch_vision=self.batch_vision,
-                max_length=self.max_length
-            )
-            
-            ret = dict(
-                input_ids=ret["input_ids"],
-                position_ids=ret["position_ids"],
-                labels=ret["target"],
-                attention_mask=torch.ones_like(ret["input_ids"], dtype=torch.bool),
-                pixel_values=ret["pixel_values"],
-                tgt_sizes=ret["tgt_sizes"],
-                image_bound=ret["image_bound"],
-            )
-        except:
-            logger.error(f"data fetch error")
-            return self.__getitem__(random.randint(0, len(self))) 
-        return ret
+        if len(self.raw_data) == 0:
+            raise IndexError("SupervisedDataset is empty")
+        max_retries = min(len(self.raw_data), 10)
+        idx = i
+        last_err = None
+        for _ in range(max_retries):
+            try:
+                if isinstance(self.raw_data[idx]["image"], str):
+                    images_dict = {
+                        "<image>": Image.open(self.raw_data[idx]["image"]).convert("RGB")
+                    }
+                elif isinstance(self.raw_data[idx]["image"], Dict):
+                    ### for multi-images input, the template for every image is <image_xx>, such as <image_00>, <image_01>
+                    images_dict = {
+                        img_name: Image.open(img_path).convert("RGB")
+                        for img_name, img_path in self.raw_data[idx]["image"].items()
+                    }
+                else:
+                    raise TypeError(
+                        f"Unsupported image field type: {type(self.raw_data[idx]['image']).__name__}"
+                    )
+
+                ret = preprocess(
+                    images_dict,
+                    self.raw_data[idx]["conversations"],
+                    self.tokenizer,
+                    self.transform,
+                    query_nums=self.query_nums,
+                    slice_config=self.slice_config,
+                    llm_type=self.llm_type,
+                    patch_size=self.patch_size,
+                    batch_vision=self.batch_vision,
+                    max_length=self.max_length,
+                )
+
+                return dict(
+                    input_ids=ret["input_ids"],
+                    position_ids=ret["position_ids"],
+                    labels=ret["target"],
+                    attention_mask=torch.ones_like(ret["input_ids"], dtype=torch.bool),
+                    pixel_values=ret["pixel_values"],
+                    tgt_sizes=ret["tgt_sizes"],
+                    image_bound=ret["image_bound"],
+                )
+            except Exception as e:
+                last_err = e
+                logger.error(f"data fetch error at index {idx}: {e}")
+                idx = random.randint(0, len(self) - 1)
+        raise last_err
 
         
 def data_collator(examples, padding_value=0, max_length=2048):
@@ -107,7 +123,7 @@ def data_collator(examples, padding_value=0, max_length=2048):
     attention_mask = trim_and_pad(
         [example["attention_mask"] for example in examples],
         batch_first=True,
-        padding_value=padding_value,
+        padding_value=False,
     )
     pixel_values = [example["pixel_values"] for example in examples]
     image_bound = [example["image_bound"] for example in examples]
@@ -144,10 +160,11 @@ def conversation_to_ids(conversation, tokenizer, llm_type=None, new_schema=False
 
     ids = torch.from_numpy(np.hstack(input_ids, dtype=np.int32))
     context = torch.from_numpy(np.hstack(context, dtype=np.int8))
-    if input_ids.shape[-1] > max_length:
-        ids =ids[:max_length]
+    if ids.shape[-1] > max_length:
+        orig_len = ids.shape[-1]
+        ids = ids[:max_length]
         context = context[:max_length]
-        logger.warning(f"The input length ({input_ids.shape[-1]}) exceeds the model's maximum length ({max_length}), so it has been truncated")
+        logger.warning(f"The input length ({orig_len}) exceeds the model's maximum length ({max_length}), so it has been truncated")
     
     if torch.all(context):
         logger.error("No tokens available to compute loss.")
@@ -376,7 +393,10 @@ def preprocess(
         else:
             images.append(image)
             if use_image_id:
-                image_placeholder = f'{tokenizer.im_id_start}{image_id_cnt}{tokenizer.im_id_end}' + image_placeholder
+                image_placeholder = (
+                    f'{tokenizer.im_id_start}{image_id_cnt}{tokenizer.im_id_end}'
+                    + default_image_placeholder
+                )
                 image_id_cnt += 1
             else:
                 image_placeholder = default_image_placeholder
