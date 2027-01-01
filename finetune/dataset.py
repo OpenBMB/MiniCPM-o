@@ -81,7 +81,7 @@ class SupervisedDataset(Dataset):
             )
         except:
             logger.error(f"data fetch error")
-            return self.__getitem__(random.randint(0, len(self))) 
+            return self.__getitem__(random.randint(0, len(self) - 1)) 
         return ret
 
         
