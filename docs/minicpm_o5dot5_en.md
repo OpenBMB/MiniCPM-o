@@ -108,6 +108,10 @@ Use this [**SKILL**](https://github.com/openbmb/llama.cpp-omni/blob/main/docs/SK
 
 MiniCPM-o 5.5 does not yet support end-to-end **computer use (CUA)** on its own. For a smooth CUA experience, pair it with a background model or agent in [**CPM-o Desktop**](https://github.com/OpenBMB/CPM-o-Desktop) ([Desktop App](https://openbmb.cn/en/application/cpm-o-desktop)).
 
+#### WebUI Demo and Customization
+
+[**WebUI Gallery**](https://github.com/OpenBMB/MiniCPM-o-Demo) is a ready-to-use interface for full-duplex conversations. You can try MiniCPM-o 5.5 directly in your browser or use the interface as a starting point for your own application. [**DuFlex SKILL**](https://github.com/OpenBMB/MiniCPM-o-Demo) makes it easy to customize how the agent interacts with you.
+
 <a name="license"></a>
 
 ### Model and code licenses
