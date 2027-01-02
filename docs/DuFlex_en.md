@@ -50,7 +50,7 @@ Developers can equip an agent with different tools and define what each tool doe
 
 For example, a “Find Information” tool might run a quick web search to answer an everyday question\. For professional research, the same tool could coordinate several agents to search the literature in parallel, cross\-check their findings, and compile a research report\.
 
-To make it easier to explore these possibilities, we’ll provide the **DuFlex Gallery development framework** and a companion **Skill**\. Even if you’ve never written code, you can open the project in a Coding Agent and describe in everyday language what you want your agent to do and how you want it to interact with you\.
+To make it easier to explore these possibilities, we’ll provide the [**DuFlex Gallery development framework**](https://github.com/OpenBMB/MiniCPM-o-Demo) and a companion [**Skill**](https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md)\. Even if you’ve never written code, you can open the project in a Coding Agent and describe in everyday language what you want your agent to do and how you want it to interact with you\.
 
 # Looking Ahead
 
