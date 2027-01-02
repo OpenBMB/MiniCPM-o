@@ -80,7 +80,7 @@ MiniCPM-o 5.5 is the world's first **native full-duplex omni-modal agent model**
     </tr>
     <tr>
       <td><strong>WebUI Demo and Customization</strong></td>
-      <td><a href="https://github.com/OpenBMB/MiniCPM-o-Demo">WebUI Gallery</a> · <a href="https://github.com/OpenBMB/MiniCPM-o-Demo">DuFlex SKILL</a></td>
+      <td><a href="https://github.com/OpenBMB/MiniCPM-o-Demo">WebUI Gallery</a> · <a href="https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md">DuFlex SKILL</a></td>
     </tr>
   </tbody>
 </table>

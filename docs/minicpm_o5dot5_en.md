@@ -110,7 +110,7 @@ MiniCPM-o 5.5 does not yet support end-to-end **computer use (CUA)** on its own.
 
 #### WebUI Demo and Customization
 
-[**WebUI Gallery**](https://github.com/OpenBMB/MiniCPM-o-Demo) is a ready-to-use interface for full-duplex conversations. You can try MiniCPM-o 5.5 directly in your browser or use the interface as a starting point for your own application. [**DuFlex SKILL**](https://github.com/OpenBMB/MiniCPM-o-Demo) makes it easy to customize how the agent interacts with you.
+[**WebUI Gallery**](https://github.com/OpenBMB/MiniCPM-o-Demo) is a ready-to-use interface for full-duplex conversations. You can try MiniCPM-o 5.5 directly in your browser or use the interface as a starting point for your own application. [**DuFlex SKILL**](https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md) makes it easy to customize how the agent interacts with you.
 
 <a name="license"></a>
 

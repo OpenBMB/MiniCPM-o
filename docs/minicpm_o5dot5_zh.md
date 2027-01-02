@@ -117,7 +117,7 @@ MiniCPM-o 5.5 暂不具备端到端<strong>电脑操作（CUA）</strong>能力�
 
 #### WebUI 界面与 Harness 定制
 
-[**WebUI Gallery**](https://github.com/OpenBMB/MiniCPM-o-Demo) 提供开箱即用的全双工交互界面。你可以在浏览器中直接体验 MiniCPM-o 5.5，也可以在此基础上开发自己的应用。借助 [**DuFlex SKILL**](https://github.com/OpenBMB/MiniCPM-o-Demo)，你可以轻松定制智能体与你的交互方式。
+[**WebUI Gallery**](https://github.com/OpenBMB/MiniCPM-o-Demo) 提供开箱即用的全双工交互界面。你可以在浏览器中直接体验 MiniCPM-o 5.5，也可以在此基础上开发自己的应用。借助 [**DuFlex SKILL**](https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md)，你可以轻松定制智能体与你的交互方式。
 
 <a name="license"></a>
 

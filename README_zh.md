@@ -82,7 +82,7 @@ MiniCPM-o 5.5 是全球首个**原生全双工全模态智能体模型**，采�
     </tr>
     <tr>
       <td><strong>WebUI 界面与 Harness 定制</strong></td>
-      <td><a href="https://github.com/OpenBMB/MiniCPM-o-Demo">WebUI Gallery</a> · <a href="https://github.com/OpenBMB/MiniCPM-o-Demo">DuFlex SKILL</a></td>
+      <td><a href="https://github.com/OpenBMB/MiniCPM-o-Demo">WebUI Gallery</a> · <a href="https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md">DuFlex SKILL</a></td>
     </tr>
   </tbody>
 </table>

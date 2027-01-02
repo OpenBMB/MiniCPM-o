@@ -52,7 +52,7 @@
 
 
 
-为了方便大家探索这些可能性，我们将提供 [**DuFlex Gallery 开发框架**](https://github.com/OpenBMB/MiniCPM-o-Demo)和配套的 [**Skill**](https://github.com/OpenBMB/MiniCPM-o-Demo)。即使没有编程背景，你也可以用 Coding Agent 打开项目，用日常语言描述你希望智能体具备什么能力、如何与你交互。
+为了方便大家探索这些可能性，我们将提供 [**DuFlex Gallery 开发框架**](https://github.com/OpenBMB/MiniCPM-o-Demo)和配套的 [**Skill**](https://github.com/OpenBMB/MiniCPM-o-Demo/blob/main/hub/.agents/skills/create-scene/SKILL.md)。即使没有编程背景，你也可以用 Coding Agent 打开项目，用日常语言描述你希望智能体具备什么能力、如何与你交互。
 
 # 展望
 
