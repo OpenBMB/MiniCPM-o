@@ -1,6 +1,7 @@
 import base64
 import json
 import asyncio
+import re
 import numpy as np
 import os, sys, io
 import threading
@@ -175,6 +176,8 @@ class StreamManager:
         self.clear()
 
     def merge_wav_files(self, input_bytes_list, output_file):
+        if not input_bytes_list:
+            return False
         with wave.open(io.BytesIO(input_bytes_list[0]), 'rb') as wav:
             params = wav.getparams()
             n_channels, sampwidth, framerate, n_frames, comptype, compname = params
@@ -188,6 +191,7 @@ class StreamManager:
             for wav_bytes in input_bytes_list:
                 with wave.open(io.BytesIO(wav_bytes), 'rb') as wav:
                     output_wav.writeframes(wav.readframes(wav.getnframes()))
+        return True
 
     
     def is_timed_out(self):
@@ -498,14 +502,19 @@ class StreamManager:
                 logger.info("=== model gen start ===")
                 time_gen = time.time()
                 input_audio_path = self.savedir + f"/input_audio/all_input_audio_{self.input_audio_id}.wav"
-                self.merge_wav_files(self.audio_input, input_audio_path)
                 audio_stream = None
-                try:
-                    with open(input_audio_path, 'rb') as wav_file:
-                        audio_stream = wav_file.read()
-                except FileNotFoundError:
-                    print(f"File {input_audio_path} not found.")
-                yield base64.b64encode(audio_stream).decode('utf-8'), "assistant:\n"
+                if self.merge_wav_files(self.audio_input, input_audio_path):
+                    try:
+                        with open(input_audio_path, 'rb') as wav_file:
+                            audio_stream = wav_file.read()
+                    except FileNotFoundError:
+                        print(f"File {input_audio_path} not found.")
+                encoded_input_audio = (
+                    base64.b64encode(audio_stream).decode('utf-8')
+                    if audio_stream is not None
+                    else None
+                )
+                yield encoded_input_audio, "assistant:\n"
                 
                 print('=== gen start: ', time.time() - time_gen)
                 first_time = True
@@ -543,7 +552,12 @@ class StreamManager:
                                 print(f"File {output_audio_path} not found.")
                             temp_time1 = time.time()
                             print('text: ', text)
-                            yield base64.b64encode(audio_stream).decode('utf-8'), text
+                            encoded_output_audio = (
+                                base64.b64encode(audio_stream).decode('utf-8')
+                                if audio_stream is not None
+                                else None
+                            )
+                            yield encoded_output_audio, text
                             self.speaking_time_stamp += self.cycle_wait_time
                     except Exception as e:
                         logger.error(f"Error happened during generation: {str(e)}")
@@ -662,7 +676,7 @@ async def websocket_stream(websocket: WebSocket,
     global stream_manager
 
     if not uid:
-        await websocket.close(code=400, reason="Missing uid in request")
+        await websocket.close(code=1008, reason="Missing uid in request")
         return
 
     # Accept the WebSocket connection
@@ -769,9 +783,9 @@ async def generate_sse_response(request: Request, uid: Optional[str] = Header(No
 
         except Exception as e:
             logger.error(f"Error while generation: {str(e)}")
-            yield f'data:{{"error": "{str(e)}"}}\n\n'
+            yield f"data: {json.dumps({'error': str(e)})}\n\n"
     except Exception as e:
-        yield f'data:{{"error": "{str(e)}"}}\n\n'
+        yield f"data: {json.dumps({'error': str(e)})}\n\n"
 
 @app.post("/completions")
 @app.post("/api/v1/completions")
@@ -853,15 +867,21 @@ async def feedback(request: Request, uid: Optional[str] = Header(None)):
         data = await request.json()
         if "response_id" not in data or "rating" not in data:
             raise HTTPException(status_code=400, detail="Invalid request: must have response_id and rating")
-        response_id = data.get("response_id", "")
+        response_id = str(data.get("response_id", "")).strip()
         rating = data.get("rating", "")
         comment = data.get("comment", "")
+        # Validate response_id to prevent path traversal outside feedback_log
+        if not response_id or not re.fullmatch(r"[A-Za-z0-9_-]+", response_id):
+            raise HTTPException(status_code=400, detail="Invalid response_id")
         # Validate the rating
         if rating not in ["like", "dislike"]:
             raise HTTPException(status_code=400, detail=f"Invalid rating value: {rating}")
 
-        # Define the log file path
-        log_file_path = f"{stream_manager.savedir}/feedback_log/{response_id}.{rating}"
+        # Define and verify the log file path stays inside feedback_log
+        feedback_dir = os.path.realpath(os.path.join(stream_manager.savedir, "feedback_log"))
+        log_file_path = os.path.realpath(os.path.join(feedback_dir, f"{response_id}.{rating}"))
+        if os.path.commonpath([feedback_dir, log_file_path]) != feedback_dir:
+            raise HTTPException(status_code=400, detail="Invalid response_id")
         # Write the feedback to the file asynchronously
         async with aiofiles.open(log_file_path, mode="a") as file:
             await file.write(f"model: {stream_manager.minicpmo_model_path}\nuid {uid}: {comment}\n")
@@ -874,6 +894,8 @@ async def feedback(request: Request, uid: Optional[str] = Header(None)):
             }
         }
         return JSONResponse(content=response, status_code=200)
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error processing feedback for user {uid}: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
