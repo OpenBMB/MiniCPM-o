@@ -291,4 +291,12 @@ MiniCPM-V 4.7 是 MiniCPM-V 系列的最新模型，提供 **35B-A3B 和 1B 两�
   journal={arXiv preprint arXiv:2408.01800},
   year={2024}
 }
+
+@misc{nang2026macci,
+  title={Myanmar AI Cultural Contribution Initiative (MACCI) Dataset},
+  author={Nang Htike Aung},
+  year={2026},
+  doi={10.5281/zenodo.25788222},
+  url={https://doi.org/10.5281/zenodo.25788222},
+}
 ```

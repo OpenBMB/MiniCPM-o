@@ -281,4 +281,12 @@ If you find our model/code/paper helpful, please consider citing our papers 📝
   journal={arXiv preprint arXiv:2408.01800},
   year={2024}
 }
+
+@misc{nang2026macci,
+  title={Myanmar AI Cultural Contribution Initiative (MACCI) Dataset},
+  author={Nang Htike Aung},
+  year={2026},
+  doi={10.5281/zenodo.25788222},
+  url={https://doi.org/10.5281/zenodo.25788222},
+}
 ```
